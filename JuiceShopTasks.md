@@ -39,3 +39,16 @@
 2. Додаток рендерить `<iframe>` у DOM без санітизації, через що спрацьовує `alert`, а челендж **DOM XSS** зараховується.
 3. На Score Board відображається банер успішного проходження та оновлений прогрес.
    <img width="1600" height="635" alt="image" src="https://github.com/user-attachments/assets/38134d86-6b62-49c4-b059-2b447a5e4957" />
+
+### Додатково: Bonus Payload (XSS у пошуковому рядку)
+
+**Мета:** перевірити вставку стороннього `<iframe>` (SoundCloud-плеєра) через той самий пошуковий рядок за умовою челенджу **Bonus Payload**.
+
+<img width="360" height="171" alt="image" src="https://github.com/user-attachments/assets/cbfbf6f5-9701-4728-9204-22671b93b9a3" />
+
+4. У верхньому полі пошуку (**Search**) вводимо пейлоад:
+   ```html
+   <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="[https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/771984076&color=%23ff5500&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true](https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/771984076&color=%23ff5500&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true)"></iframe>
+   ```
+5. Натискаємо `Enter`. Плеєр рендериться у результатах пошуку та запускає відтворення, а челендж **Bonus Payload** зараховується.
+   <img width="1600" height="582" alt="image" src="https://github.com/user-attachments/assets/402c7e3e-b43f-4826-902b-f42e5b591414" />
