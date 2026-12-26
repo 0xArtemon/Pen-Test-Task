@@ -61,7 +61,7 @@
    <img width="1600" height="369" alt="image" src="https://github.com/user-attachments/assets/6ec7fad0-4ad8-41f9-b5a4-1ced1276d999" />
 2. Повторюємо сканування з прапорцем `--exclude-length 9984`:
    ```bash
-   gobuster dir -u [http://127.0.0.1:3000/](http://127.0.0.1:3000/) -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt --exclude-length 9984
+   gobuster dir -u http://127.0.0.1:3000/ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt --exclude-length 9984
    ```
 3. Серед знайдених шляхів з'являються `/media/` (`301`), `profile` (`500`), `video` (`200`), `/assets/` (`301`), `redirect` (`500`) та **`ftp`** (`200`, Size: `11319`) — цільова директорія для подальшої перевірки файлів.
    <img width="1600" height="375" alt="image" src="https://github.com/user-attachments/assets/b29a715c-4040-4539-8e93-848bc1a156eb" />
